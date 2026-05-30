@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Diaz-Jugador de Futbol</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hero-section { 
+            background: linear-gradient(rgba(0,74,153,0.8), rgba(0,74,153,0.8)),
+                        url(https://img.fcbayern.com/image/upload/f_auto/q_auto/t_cms-16x9-seo/v1753858300/cms/public/images/fcbayern-com/homepage/Saison-25-26/Spieler/Diaz/Galerie%20Transfer/11-250729-diaz-fcb.jpg) center/cover no-repeat;
+            color: white; 
+            padding: 80px 0; 
+        }
+        section { padding: 60px 0; }
+
+        .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,123,255,0.2) !important;
+    cursor: pointer;
+}
+        .card-img-top {
+            height: 140px;
+            object-fit: contain;
+            padding: 25px;
+            background-color: #f8f9fa;
+        }
+        .card img {
+            transition: transform 0.5s ease;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+        .contador-item {
+            transition: all 0.3s ease-in-out; 
+            cursor: default;
+        }
+        .contador-item:hover {
+            transform: translateY(-10px) scale(1.1); 
+        }
+        .contador-item:hover h2 {
+            text-shadow: 0 0 25px rgba(255, 0, 0, 0.8) !important; 
+        }
+        .contador-item:hover p {
+            color: white !important; 
+        }
+        .palmares-card {
+            background:white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+        .palmares-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important;
+            border-color: #ff0000;
+            background-color: #fff5f5;
+        }
+        .palmares-card h3 {
+            color: #ff0000 !important;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+        <style>
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px 0;
+        }
+        </style>
+        <style>
+        /* La línea central vertical con degradado */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, #004a99, #ff0000, #fcb131);
+            top: 80px;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        /* Contenedores principales */
+        .timeline-container {
+            padding: 15px 50px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+
+        /* Ajustes de posición izquierda/derecha */
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -11px; border-color: #ff0000; }
+
+        /* El contenedor interno (Tarjeta de cristal) */
+        .timeline-content {
+            padding: 25px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            position: relative;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 74, 153, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Efecto hover al pasar el mouse por las tarjetas */
+        .timeline-container:hover .timeline-content {
+            transform: translateY(-8px);
+            background: #ffffff;
+            box-shadow: 0 15px 35px rgba(0, 74, 153, 0.12);
+        }
+
+        /* Animación del círculo al hacer hover */
+        .timeline-container.left:hover::after {
+            background-color: #004a99;
+            box-shadow: 0 0 20px rgba(0, 74, 153, 0.6);
+            scale: 1.3;
+        }
+        .timeline-container.right:hover::after {
+            background-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            scale: 1.3;
+        }
+
+        /* Estilo grande para los años */
+        .timeline-year {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #004a99, #ff0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+      
+
+        /* Ajustes para pantallas de celulares */
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 20px;
+            }
+            .timeline-container::after {
+                left: 20px;
+                right: auto;
+            }
+            .left, .right { left: 0; }
+            .right::after { border-color: #004a99; }
+        }
+    </style>
+    <style>
+
+        section { padding: 80px 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">FútbolWiki</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#biografia-completa">Biografía</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#trayectoria">Trayectoria</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Sugerencias</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-section text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Luis Díaz</h1>
+            <p class="lead mb-4">El Mejor Extremo del Mundo Actualmente.</p>
+            <a href="#trayectoria" class="btn btn-warning btn-lg shadow rounded px-4 fw-bold">Ver Trayectoria</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="biografia-completa" class="py-5 bg-white text-dark">
+            <div class="container" data-aos="fade-up">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-12 col-md-6">
+                        <div class="h-100 p-4 rounded-4 shadow-sm" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+                            <h2 class="fw-bold mb-4 text-uppercase" style="color: #004a99; letter-spacing: 2px;">
+                                 Biografía
+                            </h2>
+                            <p class="lead text-muted">
+                                Luis Fernando Díaz Marulanda nació en Barrancas, La Guajira. De origen humilde, se dio a conocer en la Copa Americana de Pueblos Indígenas, donde su increíble talento llamó la atención del Junior de Barranquilla.
+                            </p>
+                            <p class="lead text-muted">
+                                Con su velocidad, regate impredecible y gran definición, dio el salto a Europa para brillar con el FC Porto. Su espectacular rendimiento lo llevó a la Premier League con el histórico Liverpool FC y, posteriormente, a consolidarse en la élite mundial del fútbol. Es una de las máximas figuras de la Selección Colombia, inspirando a millones con su alegría y disciplina dentro de la cancha.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="h-100 p-4 rounded-4 shadow-sm d-flex flex-column justify-content-between" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+                            <h2 class="fw-bold mb-4 text-uppercase text-center text-md-start" style="color: #004a99; text-shadow: 0 0 10px rgba(0,74,153,0.1); letter-spacing: 2px;">
+                                ⚽ Sus Mejores Goles
+                            </h2>
+                            <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm border border-light my-auto">
+                                <iframe src="https://www.youtube.com/embed/zKrvfXSjtaI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trayectoria" class="py-5" data-aos="fade-up">
+            <div class="container">
+                <h2 class="text-center mb-5 fw-bold">Trayectoria Profesional</h2>
+                <div class="row">
+                    <div class="col-12 col-sm-6 col-md-3 mb-4">
+                        <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                            <div style="height: 180px !important; display: flex; align-items: center; justify-content: center; background-color: #fff; padding: 20px; overflow: hidden;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Escudo_de_Atl%C3%A9tico_Junior.svg/1920px-Escudo_de_Atl%C3%A9tico_Junior.svg.png" 
+                                     alt="Junior FC" 
+                                     style="max-height: 100% !important; max-width: 100% !important; object-fit: contain !important;">
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold text-primary">Junior FC</h5>
+                                <p class="card-text text-muted">Inicios brillantes en el FPC.</p>
+                                <span class="badge bg-secondary">Fichado por €0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 mb-4">
+                        <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                            <div style="height: 180px !important; display: flex; align-items: center; justify-content: center; background-color: #fff; padding: 15px; overflow: hidden;">
+                                <img src="https://upload.wikimedia.org/wikipedia/sco/thumb/f/f1/FC_Porto.svg/960px-FC_Porto.svg.png" 
+                                     alt="FC Porto" 
+                                     class="img-fluid"
+                                     style="max-height: 100% !important; max-width: 100% !important; object-fit: contain !important;">
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold text-primary">FC Porto</h5>
+                                <p class="card-text text-muted">Dominio total en Portugal.</p>
+                                <span class="badge bg-secondary">Fichado por €7.22M</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 mb-4">
+                        <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                            <div style="height: 180px !important; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; padding: 25px; overflow: hidden;">
+                                <img src="https://w7.pngwing.com/pngs/983/471/png-transparent-l-f-c-liverpool-f-c-anfield-liver-bird-logo-fa-cup-liver-miscellaneous-sport-chicken-thumbnail.png" 
+                                     alt="Liverpool FC" 
+                                     style="max-height: 100% !important; max-width: 100% !important; object-fit: contain !important;">
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold text-primary">Liverpool FC</h5>
+                                <p class="card-text text-muted">Estrella en la Premier League.</p>
+                                <span class="badge bg-secondary">Fichado por €49M</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 mb-4">
+                        <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                            <div style="height: 180px !important; display: flex; align-items: center; justify-content: center; background-color: #fff; padding: 20px; overflow: hidden;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg/1280px-FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg.png" 
+                                     alt="Bayern Múnich" 
+                                     style="max-height: 100% !important; max-width: 100% !important; object-fit: contain !important;">
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold text-primary">Bayern Múnich</h5>
+                                <p class="card-text text-muted">Actualidad en el gigante alemán.</p>
+                                <span class="badge bg-secondary">Fichado por €70M</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="hitos-carrera" class="py-5 bg-white">
+    <div class="container" data-aos="fade-up">
+        <h2 class="text-center mb-5 fw-bold text-uppercase" style="color: #004a99; letter-spacing: 2px;">
+            📍 Momentos Clave en su Carrera
+        </h2>
+        
+        <div class="timeline">
+            <!-- Hito 1: El Origen -->
+            <div class="timeline-container left" data-aos="fade-right">
+                <div class="timeline-content">
+                    <span class="badge bg-primary mb-2">2017</span>
+                    <h4 class="fw-bold text-dark">Debut Profesional</h4>
+                    <p class="text-muted mb-0">Se consolida en el Barranquilla FC y rápidamente da el salto al Junior, donde maravilla a toda Colombia con su gambeta irreverente y su velocidad pura.</p>
+                </div>
+            </div>
+
+            <!-- Hito 2: Salto a Europa -->
+            <div class="timeline-container right" data-aos="fade-left">
+                <div class="timeline-content">
+                    <span class="badge bg-danger mb-2">2019</span>
+                    <h4 class="fw-bold text-dark">Llegada al Viejo Continente</h4>
+                    <p class="text-muted mb-0">El FC Porto asegura su fichaje. En Portugal perfecciona su juego táctico y se convierte en el goleador y la máxima figura indiscutible de la liga lusa.</p>
+                </div>
+            </div>
+
+            <!-- Hito 3: Consagración en Premier -->
+            <div class="timeline-container left" data-aos="fade-right">
+                <div class="timeline-content">
+                    <span class="badge bg-dark mb-2">2022</span>
+                    <h4 class="fw-bold text-dark">Consagración en  la Premier League</h4>
+                    <p class="text-muted mb-0">Jürgen Klopp lo lleva al Liverpool FC. En solo semanas se adueña de la titular en Anfield, ganando copas locales y jugando la final de la UEFA Champions League.</p>
+                </div>
+            </div>
+
+            <!-- Hito 4: Actualidad Élite -->
+            <div class="timeline-container right" data-aos="fade-left">
+                <div class="timeline-content">
+                    <span class="badge bg-warning text-dark mb-2">2025 - 2026</span>
+                    <h4 class="fw-bold text-dark">El Gigante de Baviera</h4>
+                    <p class="text-muted mb-0">Se oficializa su traspaso millonario al Bayern Múnich. Llega a Semifinales de Champions League destacandose con 26 Goles y 22 Asistencias.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="palmares" class="py-5 bg-light">
+            <div class="container" data-aos="fade-up">
+                <h2 class="text-center mb-5 fw-bold text-uppercase" style="color: #004a99;">🏆 Vitrina de Trofeos</h2>
+                <div class="slider-palmares">
+                    <div class="px-2" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="palmares-card shadow-sm">
+                            <h3 class="display-4 fw-bold text-danger">4</h3>
+                            <p class="small fw-bold text-muted uppercase">Junior</p>
+                        </div>
+                    </div>
+                    <div class="px-2" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="palmares-card shadow-sm">
+                            <h3 class="display-4 fw-bold text-danger">5</h3>
+                            <p class="small fw-bold text-muted uppercase">Porto</p>
+                        </div>
+                    </div>
+                    <div class="px-2" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="palmares-card shadow-sm">
+                            <h3 class="display-4 fw-bold text-danger">4</h3>
+                            <p class="small fw-bold text-muted uppercase">Liverpool</p>
+                        </div>
+                    </div>
+                    <div class="px-2" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="palmares-card shadow-sm">
+                            <h3 class="display-4 fw-bold text-danger">2</h3>
+                            <p class="small fw-bold text-muted uppercase">Bayern</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container my-5" data-aos="fade-up">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-uppercase" style="color: #004a99; letter-spacing: 2px;">
+                    📊 Estadísticas Generales
+                </h2>
+            </div>
+            <section class="py-4 bg-dark rounded-5 shadow-lg border border-secondary" style="border-width: 2px !important; padding: 0 20px;">
+                <div class="row text-center align-items-center g-0">
+                    <div class="col-md-4 mb-3 mb-md-0 contador-item">
+                        <h2 class="display-3 fw-bold text-danger mb-0" style="text-shadow: 0 0 15px rgba(255,0,0,0.5);">
+                            <span id="contadorGoles">0</span>
+                        </h2>
+                        <p class="text-uppercase small fw-bold text-white-50 mt-1">Goles en Europa</p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0 border-start border-end border-secondary contador-item">
+                        <h2 class="display-3 fw-bold text-white mb-0">
+                            <span id="contadorAsistencias">0</span>
+                        </h2>
+                        <p class="text-uppercase small fw-bold text-white-50 mt-1">Asistencias</p>
+                    </div>
+                    <div class="col-md-4 contador-item">
+                        <h2 class="display-3 fw-bold text-success mb-0" style="text-shadow: 0 0 15px rgba(25,135,84,0.5);">
+                            €<span id="contadorPrecio">0</span>M
+                        </h2>
+                        <p class="text-uppercase small fw-bold text-white-50 mt-1">Valor de Mercado</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section id="contacto" data-aos="zoom-in-up">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow-lg p-4 border-0 rounded-4">
+                            <h2 class="text-center mb-4 fw-bold">Sugerir Actualización</h2>
+                            <form>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Nombre del Editor</label>
+                                    <input type="text" class="form-control" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Correo Electrónico</label>
+                                    <input type="email" class="form-control" placeholder="tu@email.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Nuevo Dato (Goles, Títulos)</label>
+                                    <textarea class="form-control" rows="3" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm">Enviar Comentario</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 FútbolWiki</p>
+    </footer>
+
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1050;">
+        <button class="btn btn-danger rounded-pill shadow-lg p-3 d-flex align-items-center border-0" 
+                type="button" data-bs-toggle="collapse" data-bs-target="#panelMusica">
+            <span class="me-2">🎵</span> 
+            <small class="fw-bold">MÚSICA</small>
+        </button>
+
+        <div class="collapse mt-2" id="panelMusica">
+            <div class="card card-body bg-dark border-danger shadow-lg p-2" style="width: 280px; border-radius: 20px; border: 2px solid #ff0000;">
+                <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                    <span class="badge rounded-pill bg-danger" style="font-size: 0.6rem;"></span>
+                    <button type="button" class="btn-close btn-close-white" style="font-size: 0.7rem;" data-bs-toggle="collapse" data-bs-target="#panelMusica"></button>
+                </div>
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7iQXYTyuG13aoeHxGG28Nh?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script>
+    $(document).ready(function(){
+        $('.slider-palmares').slick({
+            infinite: true,       / Cuando llegue al final, vuelve a empezar infinitamente
+            slidesToShow: 3,      
+            slidesToScroll: 1,    
+            autoplay: true,       
+            autoplaySpeed: 2500,  )
+            dots: true,           
+            arrows: false         
+        });
+    });
+</script>
+
+    <script>
+        function iniciarContadores() {
+            const animar = (id, fin, duracion) => {
+                let inicio = 0;
+                const elemento = document.getElementById(id);
+                const incremento = fin / (duracion / 16);
+                const timer = setInterval(() => {
+                    inicio += incremento;
+                    if (inicio >= fin) {
+                        elemento.innerText = Math.floor(fin);
+                        clearInterval(timer);
+                    } else {
+                        elemento.innerText = Math.floor(inicio);
+                    }
+                }, 16);
+            };
+            animar("contadorGoles", 131, 3000);
+            animar("contadorAsistencias", 74, 3000);
+            animar("contadorPrecio", 70, 3000);
+        }
+        window.addEventListener('load', iniciarContadores);
+
+        AOS.init({
+            duration: 1000, 
+            once: true      
+        });
+    </script>
+</body>
+</html>
